@@ -101,7 +101,17 @@ button,#title{white-space:nowrap;line-height:1.4}
 #cinema article{max-width:560px}
 #act,#enterStory,#use{font-size:17px}
 @media(max-height:540px){#speech{font-size:16px}#heading:before{display:none}}
-@media(max-width:380px){#inside>button,#close{padding:9px 12px}#grid button{font-size:15px}}</style></head><body>
+@media(max-width:380px){#inside>button,#close{padding:9px 12px}#grid button{font-size:15px}#media>*{max-height:35dvh}}
+@media(max-height:540px) and (orientation:landscape){
+ #panel{width:min(780px,94vw);max-height:96dvh;padding:12px 22px}
+ #heading{font-size:20px;margin:4px 0 8px}
+ #inside{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);grid-auto-rows:min-content;align-content:center;align-items:center;gap:2px 18px}
+ #board,#media,#grid{grid-column:1;grid-row:1/6;margin:0}
+ #media>*{max-height:66dvh}
+ #task,#words,#inside>p,#inside>button{grid-column:2;margin:4px 0}
+ #words{font-size:16px;line-height:1.65}
+ #close{position:absolute;top:8px;right:14px;margin:0}
+}</style></head><body>
 <canvas id="canvas" tabindex="0"></canvas><div id="touch"></div>
 <header><div id="title"><b>01</b>　馬鈴薯畫室</div><button id="backStory" hidden>自由探索</button><button id="reset">回門口</button><button id="guide">八間小屋</button></header>
 <div id="quest">點門推開，再用搖桿往前走</div><div id="message" hidden role="status"></div>
@@ -109,17 +119,8 @@ button,#title{white-space:nowrap;line-height:1.4}
 <button id="enterStory">✦ 沉浸式故事</button>
 <div id="cinema" hidden><article><div id="sceneName"></div><p id="speech" aria-live="polite"></p><div id="route"><span id="dots"></span><button id="act"></button></div></article></div>
 <dialog id="panel"><h2 id="heading"></h2><div id="inside"></div><button id="close">回到小屋</button></dialog>
-<div id="loading"><b>Hannah　·　聖誕村</b><h1>八間回憶小屋</h1><span id="loadText">正在準備小屋</span><progress id="bar"></progress></div>
-<script src="index.js"></script><script>
-// 小屋只用方向光；略過其他燈種的著色器，第一次啟動少等約五秒
-const gl=window.WebGL2RenderingContext?.prototype,shaderSource=gl?.shaderSource
-if(gl)gl.shaderSource=function(shader,code){
- shaderSource.call(this,shader,code.replace('#define BASE_PASS','#define BASE_PASS\n#define DISABLE_LIGHT_AREA\n#define DISABLE_LIGHT_OMNI\n#define DISABLE_LIGHT_SPOT'))
-}
-// 回村後小屋休眠：先收著下一格畫面，再進屋時才繼續畫
-let asleep=false,held=[]
-const nextFrame=window.requestAnimationFrame.bind(window)
-window.requestAnimationFrame=f=>asleep?held.push(f):nextFrame(f)
+<div id="loading"><b>Hannah　·　聖誕村</b><h1>八間回憶小屋</h1><span id="loadText">正在點亮小屋的燈火</span><progress id="bar"></progress></div>
+<script src="room.js?v=7ef3863f"></script><script>
 const $=id=>document.getElementById(id),say=(...a)=>window.postCommand?.(...a)
 let context,timer,key='',opened=false,letters=0,stage=0,joy,drag
 const audio=()=>{try{context??=new AudioContext();context.resume()}catch{}}
@@ -197,7 +198,6 @@ function toggle(){
 $('enterStory').onclick=$('backStory').onclick=toggle
 $('act').onclick=()=>stage<2?scene(stage+1):game()
 window.postEvent=(k,v)=>{
- if(k==='ready'){ready=true;$('loading').hidden=true;setTimeout(()=>select(room),30)}
  if(k==='target'){$('use').hidden=!v;$('use').textContent=({door:'推開門',pipi:'摸摸皮皮',hong:'摸摸洪小狗',left:'探索左邊',right:'探索右邊'})[v]||scenes[room][3]}
  if(k==='open'){chime();$('quest').textContent='點'+['畫架','聖誕樹','相機','摩天輪','長椅','花攤','車尾','望遠鏡'][room]+'玩遊戲'}
  if(k==='bark')bark(v)
@@ -207,7 +207,11 @@ function memory(){
  modal(title())
  inside.innerHTML='<div id="media">'+(room===6?'<video controls playsinline preload="metadata" src="media/7.mp4#t=0.01"></video>':'<img alt="'+names[room]+'" src="media/'+(room+1)+(room===7?'.svg':'.png')+'">')+'</div><p id="words"></p>'
  $('words').textContent=words[room]
- if(room===6)inside.querySelector('video').play().catch(()=>{})
+ if(room===6){
+  const video=inside.querySelector('video'),hush=on=>parent.postMessage({hush:on},location.origin)
+  video.onplay=()=>hush(true);video.onpause=()=>hush(false)
+  video.play().catch(()=>{})
+ }
  btn(inside,room===7?'回第一間':'下一間　›',()=>select((room+1)%8,inStory))
  btn(inside,'再玩一次',game)
 }
@@ -315,27 +319,13 @@ window.addEventListener('keydown',e=>{if(document.querySelector('dialog[open]'))
 window.addEventListener('keyup',e=>{keys.delete(e.code);keyStick()})
 window.addEventListener('blur',()=>{keys.clear();keyStick();stop()})
 if(parent!==window){$('reset').textContent='回村';$('reset').onclick=()=>parent.postMessage({leave:room},location.origin)}
-const engine=new Engine({executable:'index',canvas:$('canvas'),canvasResizePolicy:2,fileSizes:{"index.pck": 9563880, "index.wasm": 39513091},focusCanvas:parent===window,args:['--main-pack','index.pck'],gdextensionLibs:[],
- onProgress:(i,n)=>{if(n>0){$('bar').value=i/n;$('loadText').textContent='正在載入小屋　'+Math.floor(100*i/n)+'%'}}})
-// 在村裡先下載，推開第一扇門才啟動引擎（啟動時畫面會停住，要用載入畫面蓋著）
-const loaded=Promise.all([engine.init('index'),engine.preloadFile('index.pck','index.pck')])
-let ready=false,starting=false
-async function start(){
- starting=true
- try{
-  await loaded
-  $('loadText').textContent='正在點亮小屋的燈火'
-  await new Promise(done=>nextFrame(()=>setTimeout(done,50)))
-  await engine.start()
- }catch(e){$('loading').textContent='請開啟 WebGL 2 後重試';console.error(e)}
-}
-window.enterRoom=i=>{
- room=i;asleep=false;held.splice(0).forEach(f=>nextFrame(f))
- if(ready)select(i);else if(!starting)start()
-}
-window.sleepRoom=()=>{if(panel.open)closePanel();stop();keys.clear();keyStick();asleep=true}
-const query=new URLSearchParams(location.search),first=window.frameElement?.dataset.number||(query.has('warm')?0:query.get('room')||1)
-if(first>=1&&first<=8)enterRoom(first-1)
+// 在村裡先準備好，推門時直接出現
+let ready=false
+room=(window.frameElement?.dataset.number||new URLSearchParams(location.search).get('room')||1)-1
+window.enterRoom=i=>{room=i;if(ready){say('pause',false);select(i)}}
+window.sleepRoom=()=>{if(panel.open)closePanel();stop();keys.clear();keyStick();say('pause',true)}
+createRoom($('canvas'),postEvent).then(command=>{window.postCommand=command;ready=true;$('loading').hidden=true;select(room)})
+ .catch(e=>{$('loading').textContent='小屋載入失敗，請檢查網路後重新整理';console.error(e)})
 </script></body></html>
 
 
