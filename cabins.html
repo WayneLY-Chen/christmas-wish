@@ -120,7 +120,7 @@ button,#title{white-space:nowrap;line-height:1.4}
 <div id="cinema" hidden><article><div id="sceneName"></div><p id="speech" aria-live="polite"></p><div id="route"><span id="dots"></span><button id="act"></button></div></article></div>
 <dialog id="panel"><h2 id="heading"></h2><div id="inside"></div><button id="close">回到小屋</button></dialog>
 <div id="loading"><b>Hannah　·　聖誕村</b><h1>八間回憶小屋</h1><span id="loadText">正在點亮小屋的燈火</span><progress id="bar"></progress></div>
-<script src="room.js?v=7ef3863f"></script><script>
+<script src="room.js?v=88b7d000"></script><script>
 const $=id=>document.getElementById(id),say=(...a)=>window.postCommand?.(...a)
 let context,timer,key='',opened=false,letters=0,stage=0,joy,drag
 const audio=()=>{try{context??=new AudioContext();context.resume()}catch{}}
@@ -152,17 +152,7 @@ const scenes=[
 ['走到最後一間，相館裡還亮著燈。','兩隻小狗都坐下了。牠們在等下一張合照。','把星星連起來，替下一段回憶留個位置。','連起星光']]
 let room=0,inStory=false,frame=0,token=0
 const panel=$('panel'),inside=$('inside'),num=i=>'第'+'一二三四五六七八'[i]+'間',title=()=>num(room)+' · '+names[room]
-function bark(id){
- if(!context)return
- const high=id==='pipi'
- for(let d of high?[0,.24]:[0]){
- let t=context.currentTime+d,o=context.createOscillator(),g=context.createGain(),f=context.createBiquadFilter(),p=high?410:245
- o.type='sawtooth';f.type='bandpass';f.frequency.value=p*2.8;f.Q.value=1.25
- o.frequency.setValueAtTime(p*.63,t);o.frequency.exponentialRampToValueAtTime(p*1.32,t+.04);o.frequency.exponentialRampToValueAtTime(p*.54,t+.19)
- g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.46,t+.025);g.gain.exponentialRampToValueAtTime(.001,t+.21)
- o.connect(f).connect(g).connect(context.destination);o.start(t);o.stop(t+.22)}
- note(high?'皮皮　汪汪！':'洪小狗　汪！')
-}
+function bark(id){barkSound(id);note(id==='pipi'?'皮皮　汪汪！':'洪小狗　汪！')}
 function btn(parent,label,fn,cls=''){let b=document.createElement('button');b.textContent=label;b.className=cls;b.onclick=fn;parent.append(b);return b}
 function clear(){token++;cancelAnimationFrame(frame);inside.querySelector('video')?.pause();inside.replaceChildren()}
 function modal(label){clear();stop();keys.clear();keyStick();say('pause',true);$('heading').textContent=label;if(!panel.open)panel.showModal();panel.scrollTop=0}
@@ -309,6 +299,7 @@ touch.onpointerdown=e=>{if(drag)return;touch.setPointerCapture(e.pointerId);drag
 touch.onpointermove=e=>{if(drag?.id!==e.pointerId)return;let x=e.clientX-drag.x,y=e.clientY-drag.y;drag.d+=Math.hypot(x,y);drag.x=e.clientX;drag.y=e.clientY;say('look',x/Math.min(innerWidth,innerHeight),y/innerHeight)}
 touch.onpointerup=e=>{if(drag?.id===e.pointerId&&drag.d<10)say('tap',e.clientX/innerWidth,e.clientY/innerHeight);drag=null}
 touch.onlostpointercapture=()=>drag=null
+for(const area of [stick,touch])area.addEventListener('touchmove',e=>e.preventDefault(),{passive:false})   // 甩一下之後馬上點，才不會被瀏覽器當成停止滑動
 $('use').onclick=()=>say('use')
 const keys=new Set()
 function keyStick(){const has=(a,b)=>Number(keys.has(a)||keys.has(b));say('keys',has('KeyD','ArrowRight')-has('KeyA','ArrowLeft'),has('KeyS','ArrowDown')-has('KeyW','ArrowUp'))}

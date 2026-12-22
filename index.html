@@ -166,6 +166,7 @@ body.explore main{position:fixed;inset:0;height:100%;touch-action:none}
 @media(max-width:850px){#turn,#joystick{bottom:max(108px,16vh)}}
 @media(max-width:780px){body:not(.explore) nav button:not(#town){width:15.8vw;flex-direction:column;gap:3px;height:47px;font-size:12px}#town{width:28vw;height:47px;font-size:14px}#clue{top:calc(var(--top) + 56px);font-size:13px;padding:5px 14px}}
 @media(max-height:480px){#clue{top:var(--top);font-size:12px}#turn,#joystick{bottom:16%}#joystick{width:90px}#town,body:not(.explore) nav button:not(#town){height:36px;flex-direction:row}#travel button{height:39px}}
+#style{position:absolute;z-index:2;top:max(12px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));padding:7px 14px;border:1px solid #e4c38d9c;border-radius:99px;background:#031434bf;color:#ffe7b5;font:15px/1.4 Winter,"Microsoft JhengHei",sans-serif;letter-spacing:.06em;text-decoration:none;pointer-events:auto}.explore #style{display:none}
 #travel #cabins{top:var(--top);left:calc(var(--side) + 54px);width:122px;color:#ffe2a2}
 #travel #enterCabin{bottom:19%;left:50%;transform:translateX(-50%);width:max-content;max-width:96vw;padding:0 21px;background:#ffe6ad;color:#47261e;font-weight:bold}
 #travel #enterCabin[hidden],.flying #travel #enterCabin,.flying #cabins,#book [hidden]{display:none}
@@ -304,6 +305,7 @@ body:has(#book[open]) #travel,body:has(#book[open]) footer,body:has(#book[open])
 <canvas class="layer" id="flakes"></canvas>
 <div id="surprise" aria-hidden="true"><div class="seal">❄</div></div>
 <div id="status" role="status"></div>
+<a id="style" href="real.html">✦ 真實版</a>
 <footer>
 <div id="hint"><svg viewBox="0 0 32 16"><path d="M5 4 1 8l4 4M27 4l4 4-4 4M2 8h8m12 0h8"/><circle cx="16" cy="8" r="3"/></svg>左右滑動轉樹・輕點拆禮物</div>
 <nav aria-label="雪景互動">
@@ -343,7 +345,7 @@ body:has(#book[open]) #travel,body:has(#book[open]) footer,body:has(#book[open])
 <h2 id="rewardTitle"></h2></div>
 <div id="rewardBottom"><button id="accept">收下禮物　♡</button><div id="score"></div></div>
 </dialog>
-<script defer src="app.js?v=7ef3863f"></script>
+<script defer src="app.js?v=88b7d000"></script>
 <!-- The MIT License
 
 Copyright © 2010-2025 three.js authors

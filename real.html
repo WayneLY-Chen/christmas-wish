@@ -1,0 +1,560 @@
+<!doctype html>
+<!-- Copyright (c) 2026 Wayne Chen (WayneLY-Chen). All rights reserved. See LICENSE in the christmas-wish repository. Third-party licenses follow below. -->
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hannah 聖誕快樂 ✦ Merry Christmas</title>
+<meta property="og:title" content="Hannah 聖誕快樂 ✦ Merry Christmas">
+<meta property="og:description" content="走進雪夜小鎮，跟著聖誕老人和馴鹿搭雪橇，看看樹下藏了什麼。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://waynely-chen.github.io/christmas-wish/">
+<meta property="og:image" content="https://waynely-chen.github.io/christmas-wish/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hannah 聖誕快樂，雪夜小鎮的金色聖誕樹">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#05153b">
+<meta name="description" content="在雪夜小鎮散步、搭雪橇、拆禮物。Hannah 聖誕快樂！">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Ctext y='52' font-size='52'%3E🎄%3C/text%3E%3C/svg%3E">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="media/title.woff2">
+<style>
+@font-face{font-family:Christmas;src:url(media/title.woff2) format("woff2");font-display:block}
+*{box-sizing:border-box}
+:root{--sky:url(media/sky.webp);--cream:#ffebbc}
+body{margin:0;background:#010e32;overflow:hidden;color:var(--cream);font-family:'Songti TC','Noto Serif TC','PMingLiU','Times New Roman',serif;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+main,.layer{position:absolute;inset:0;overflow:hidden}
+main{touch-action:none;isolation:isolate}
+.layer,header,footer{pointer-events:none}
+.landscape{background:var(--sky) center/100% 100% no-repeat}
+.mist{background:linear-gradient(transparent 78%,rgba(3,12,42,.1) 84%,rgba(4,13,42,.6) 100%),radial-gradient(ellipse at 50% 63%,#fba55d15 1%,transparent 37%)}
+@media(max-aspect-ratio: 1/1){.landscape{background-image:url(media/phone.webp)}}header{position:absolute;top:max(2.7%,env(safe-area-inset-top));width:100%;text-align:center;filter:drop-shadow(0 2px 10px #030b27)}
+h1{white-space:nowrap;margin:0;font-weight:400;font-family:Christmas,cursive;font-size:min(10.4vh,9.15vw);line-height:1.2;padding:.04em .2em 0;background:linear-gradient(175deg,#e8ad54 4%,#fff5c7 31%,#ffe6a0 48%,#eeb456 62%,#fff1b2 80%);color:transparent;background-clip:text;-webkit-background-clip:text;-webkit-text-stroke:.004em #fff0be;filter:drop-shadow(0 0 12px #ffb13850)}
+.subtitle{display:flex;align-items:center;justify-content:center;gap:1em;margin:-.2vh 0 0;color:#ffe6ac;font-size:clamp(14px,2.05vh,26px);font-weight:500;text-shadow:0 1px 5px #251036;line-height:1.45}
+.subtitle b{font-weight:500;letter-spacing:.33em;text-indent:.33em}.subtitle span{font:italic 1.21em/1 Georgia,"Times New Roman",serif;letter-spacing:.075em;margin-right:.25em}
+.rule{display:inline-block;height:1px;width:min(10vw,10vh);background:linear-gradient(90deg,transparent,#eabd75);position:relative}
+.rule:last-child{transform:scaleX(-1)}
+.rule:after{content:"✦";position:absolute;right:-.46em;top:0;transform:translateY(-50%);font:normal .77em/1 serif;color:#ffda84;text-shadow:0 0 8px gold}
+#scene{width:100%;height:100%;cursor:grab;position:absolute;inset:0;outline:none}
+#scene:active{cursor:grabbing}
+#scene:focus-visible{outline:1px solid #ffd389;outline-offset:-3px}
+#flakes{width:100%;height:100%}
+#poster{inset:auto auto 13.9% 50%;transform:translateX(-50%);width:min(69vh,111vw);height:67.5%;object-fit:contain;object-position:center bottom;display:none}
+@media(max-aspect-ratio:4/5){#poster{bottom:16.5%;height:61%}}
+footer{position:absolute;inset:auto 0 max(3.2vh,env(safe-area-inset-bottom)) 0;display:flex;align-items:center;flex-direction:column;gap:1.05vh}
+nav{display:flex;pointer-events:auto;align-items:stretch;border:1px solid #ebcf91ad;padding:4px 6px;border-radius:100px;background:linear-gradient(120deg,rgba(25,43,81,.95),rgba(7,17,48,.94) 54%,rgba(21,36,72,.93));box-shadow:0 6px 24px #02102e66,inset 0 1px 6px #fff2;backdrop-filter:blur(14px)}
+button{position:relative;display:flex;align-items:center;justify-content:center;gap:9px;border:none;cursor:pointer;background:transparent;border-radius:40px;color:#fff4d8;font:500 clamp(14px,1.8vh,18px)/1.2 "Songti TC","Microsoft JhengHei",sans-serif;letter-spacing:.11em;width:clamp(95px,13.2vh,146px);height:clamp(42px,5.7vh,62px);padding:0;transition:background .22s,color .22s}
+button+button:before{position:absolute;content:"";width:1px;height:44%;left:0;background:linear-gradient(transparent,#efcd8e9c,transparent)}
+svg{height:1.49em;width:1.49em;fill:none;stroke:#ffda8c;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+button:focus-visible{outline:2px solid #ffdf8c}
+button:active,button[aria-pressed=true]{background:#ffcf731f;color:#ffe9b6}
+button:active svg{transform:scale(.86)}
+@media(hover:hover){button:hover{background:#ffe4a91c}button:hover svg{transform:translateY(-2px);filter:drop-shadow(0px 0px 4px #ffbd46)}}
+#hint{display:flex;gap:8px;align-items:center;font:500 clamp(12px,1.5vh,16px)/1.5 "PingFang TC","Microsoft JhengHei",sans-serif;letter-spacing:.14em;color:#fff;text-shadow:0 1px 5px #092250,0 0 7px #091e54;transition:opacity .5s}
+#hint svg{height:1.28em;width:2em;stroke:currentColor}
+#status{position:absolute;top:67%;left:50%;transform:translateX(-50%);padding:9px 22px;opacity:0;border-radius:48px;background:#051334cf;backdrop-filter:blur(6px);font-size:15px;letter-spacing:2px;transition:opacity .28s;white-space:nowrap;pointer-events:none}
+@media(max-aspect-ratio:4/5){
+header{top:max(7.4vh,env(safe-area-inset-top))}
+h1{font-size:min(14.35vw,8.7vh)}
+.subtitle{font-size:min(4.3vw,2.08vh);margin-top:.35em}
+footer{bottom:max(3.5vh,env(safe-area-inset-bottom));gap:1.8vh}
+nav{padding:4px}
+button{width:21vw;gap:5px;letter-spacing:.05em;font-size:clamp(13px,3.55vw,17px);height:clamp(43px,6.3vh,56px)}
+}
+@media(max-aspect-ratio:4/5) and (min-aspect-ratio:1/2){header{top:5.5%}}
+@media(max-height:700px){#hint{font-size:11px}footer{gap:.7vh;bottom:max(1.8vh,env(safe-area-inset-bottom))}}
+@media(max-height:610px) and (orientation:landscape){
+footer{bottom:1.3vh}#hint{display:none}button{width:80px;height:34px;font-size:13px}nav{padding:1px 4px}.subtitle{font-size:11px}
+@media(max-height:440px){header h1{font-size:9vh}}header{top:1%}
+}
+@font-face{font-family:Ink;src:url(media/ink.woff2);font-display:swap}
+main{position:relative;height:100vh;height:100dvh}
+body.open{overflow:auto;overflow-x:hidden}
+.open main{touch-action:pan-y}
+#letters{position:relative;overflow:hidden;background:radial-gradient(ellipse at 15% 52%,#1a426e99,transparent 49%),radial-gradient(ellipse at 87% 30%,#65405e55,transparent 40%),linear-gradient(#152756,#041337 17%,#061432 84%,#0e2149);padding:clamp(85px,10vh,147px) 0 55px;outline:0;isolation:isolate}
+#letters:before,#letters:after{content:'';position:absolute;inset:0;pointer-events:none;z-index:-2;background:radial-gradient(at 9% 14%,#fff9e0 1px,transparent 1.7px) 0 0/162px 170px,radial-gradient(at 43% 60%,#fff9 1px,transparent 2px) 0 0/225px 167px,radial-gradient(at 38% 16%,#fff9 .7px,transparent 1.3px) 0 0/84px 88px}
+#letters:after{opacity:.55;background:var(--sky) bottom center/100% auto no-repeat;mask-image:linear-gradient(transparent 65%,black 98%);z-index:-1}
+.correspondence{width:min(87%,1080px);margin:0 auto;position:relative}
+.ribbonline{position:absolute;inset:-4% -14%;pointer-events:none}
+.ribbonline svg{width:100%;height:100%;stroke:#ffd1849c;stroke-dasharray:1 11;stroke-width:2;filter:drop-shadow(0 0 6px gold)}
+#letters article{--tilt:-2.3deg;position:relative;width:70%;padding:clamp(37px,4.4vw,63px) clamp(48px,5vw,74px);transform:rotate(var(--tilt));box-shadow:0 30px 60px #01091d88,0 2px 1px #dcc9a0;animation:unfold .88s cubic-bezier(.2,.82,.2,1.12) .81s both;color:#443124;background:radial-gradient(ellipse at 30% 34%,#fffef6aa,transparent 72%),linear-gradient(115deg,#f6e7c6,#fff6df 63%,#edd8af);border-radius:4px}
+#letters article:before{content:'';position:absolute;inset:13px;border:1px solid #b8894777;outline:1px solid #ad82435c;outline-offset:4px;pointer-events:none}
+#letters #second{--tilt:1.9deg;margin:clamp(58px,8vw,112px) 0 0 auto;animation-delay:1.18s;padding-top:clamp(54px,5.8vw,88px)}
+#letters h2{font:400 clamp(44px,5vw,70px)/1.1 Christmas,cursive;margin:0 0 .54em;color:#952f2d}
+.lines{font:400 clamp(20px,1.8vw,25px)/1.97 Ink,"Kaiti TC",serif;letter-spacing:.035em;background:repeating-linear-gradient(transparent 0 calc(1.97em - 1px),#b8996980 calc(1.97em - 1px) 1.97em);user-select:text;-webkit-user-select:text}
+.lines p{margin:0;line-break:strict;text-wrap:pretty}
+.lines em{color:#a92e29;font-style:normal;white-space:nowrap}
+.paperclip{width:clamp(148px,17vw,208px);height:auto;float:right;position:relative;z-index:1;transform:rotate(10deg);margin:-13% -14% 5% 5%;padding:7px 7px 21px;background:#fffdf4;border-radius:2px;box-shadow:0 8px 21px #26160e50,0 1px 3px #65482c38;cursor:zoom-in;transition:transform .35s}
+.paperclip img{width:100%;display:block}
+#second .paperclip{transform:rotate(-10deg);float:left;margin:-18% 6% 4% -15%}
+.paperclip:before{content:'';position:absolute;top:-6%;left:26%;width:47%;height:14%;background:repeating-linear-gradient(45deg,#b68850aa 0 5px,#d5b889cc 5px 10px);transform:rotate(-5deg);box-shadow:0 0 1px #83644066}
+#second .paperclip:before{transform:rotate(5deg);background:repeating-linear-gradient(45deg,#5a796999 0 4px,#92a28daa 4px 9px)}
+button.paperclip:hover,button.paperclip:active{background:#fffdf4;scale:1.04}
+.stamp{position:absolute;display:grid;place-items:center;bottom:-24px;right:35px;font:34px Georgia;color:#f9be79;width:65px;height:62px;border-radius:42% 54% 45% 56%;background:radial-gradient(circle at 50% 52%,#9e2118 48%,#681f18 50%,#e25f3c 54%,#972923 64%);box-shadow:0 4px 8px #511a0757;transform:rotate(-12deg)}
+#second .stamp{left:38px;background:radial-gradient(circle at 50% 52%,#285348 48%,#1a392b 50%,#62937e 54%,#194637 64%)}
+#returnTree,#hint.mail{border-radius:99px;border:1px solid #e4c38d9c;pointer-events:auto;cursor:pointer;background:#031434bf;color:#ffe7b5;display:flex;align-items:center;justify-content:center;padding:10px 19px;white-space:nowrap;line-height:1.5}
+#returnTree{width:auto;margin:88px auto 0}
+#hint.mail{opacity:1!important;font-size:14px;padding:6px 15px}
+#hint.progress{opacity:1!important;letter-spacing:.45em;font-size:18px;color:#fff4bd}
+#zoom{border:0;padding:9px;background:#fffcef;max-width:88vw;max-height:90dvh;box-shadow:0 30px 80px #01081a88}
+#zoom img{display:block;width:min(70vh,76vw,525px);max-height:78dvh;object-fit:contain}
+#zoom::backdrop{background:#061025cc;backdrop-filter:blur(8px)}
+#zoom button{position:absolute;top:13px;right:13px;font-size:26px;width:36px;height:36px;line-height:1;background:#00112ea8;color:#fff}
+
+@media(max-width:800px){
+.correspondence{width:94%}#letters article{width:88%;--tilt:-1.4deg;padding:32px 25px 42px}#letters #second{--tilt:1.5deg;margin-top:96px;padding-top:35px}
+#letters h2{font-size:clamp(30px,8vw,44px);margin:0 0 .7em;line-height:1.2}
+.lines{font-size:clamp(17px,4.65vw,21px)}
+.paperclip{width:31vw;max-width:158px;padding:4px 4px 11px;margin:-26% -17% 6% 2%}
+#second .paperclip{margin:-29% 7% 4% -17%}
+.stamp{width:50px;height:49px;font-size:26px}
+#letters article:before{inset:9px;outline-offset:2px}}
+@media(min-width:560px) and (max-width:800px){.paperclip{margin:-13% -11% 5% 5%}#second .paperclip{margin:-16% 6% 5% -11%}}
+#surprise{position:absolute;top:48%;left:50%;width:clamp(144px,19vw,247px);aspect-ratio:1.53;background:#dfb878;pointer-events:none;opacity:0;box-shadow:0 0 40px #ffb33d99,0 24px 40px #00103194;border-radius:6px}
+#surprise:before,#surprise:after{content:"";position:absolute;inset:0;border-radius:6px;background:linear-gradient(32deg,#f4d598 48%,transparent 49%),linear-gradient(-32deg,#f8dfa9 48%,transparent 49%),#fff3d5}
+#surprise:after{clip-path:polygon(0 0,100% 0,50% 66%);background:linear-gradient(#fff9ed,#ffdc9d)}
+#surprise .seal{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);z-index:2;border-radius:50%;color:#ffe3a3;display:grid;place-items:center;width:25%;aspect-ratio:1;background:radial-gradient(#c44b31 5%,#92211d 53%,#621410 55%,#c94a25 60%,#870e18 72%);box-shadow:0 2px 7px #5a210d73;font-size:clamp(21px,3vw,35px)}
+.open #surprise{animation:post 1.16s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes post{0%{opacity:0;transform:translate(-50%,-22%) scale(.08) rotate(-35deg)}32%{opacity:1;transform:translate(-50%,-62%) scale(1.08) rotate(9deg)}66%{opacity:1;transform:translate(-50%,-56%) scale(1) rotate(-6deg)}100%{opacity:0;transform:translate(-50%,90%) scale(.85) rotate(4deg)}}
+@media(max-width:800px){#letters:after{mask-image:linear-gradient(transparent calc(100% - 33vw),black 99%)}}
+@keyframes unfold{from{transform:translateY(90px) scale(.75) rotate(6deg);opacity:0}to{transform:rotate(var(--tilt));opacity:1}}
+@media(prefers-reduced-motion:reduce){#letters article,.open #surprise{animation:none}}
+#present{position:fixed;inset:0;max-width:none;max-height:none;width:100%;height:100%;height:100dvh;padding:0;border:none;background:radial-gradient(ellipse at 50% 50%,#8b4d239e 0%,#15133890 35%,#000a26ce 87%);overflow:hidden;color:#ffeabc;text-align:center;touch-action:none;outline:none}
+#present::backdrop{backdrop-filter:blur(9px);background:#020c255e}
+#present[open]{animation:giftFade .38s both}
+@keyframes giftFade{from{opacity:0}to{opacity:1}}
+#prizeScene{width:100%;height:100%;position:absolute;inset:0}
+#rewardText,#rewardBottom{position:absolute;left:0;right:0;display:flex;align-items:center;flex-direction:column;filter:drop-shadow(0 2px 11px #020518);pointer-events:none}
+#rewardText{top:11%;gap:1.5vh;animation:giftTitle .64s .48s both}
+#rewardBottom{bottom:max(6.2%,env(safe-area-inset-bottom));gap:1.45vh;animation:giftTitle .62s .76s both}
+#rewardTitle{margin:0;font:500 clamp(21px,min(6.5vw,4.4vh),47px)/1.4 "Songti TC","PMingLiU","Microsoft JhengHei",serif;letter-spacing:.12em;color:#fff4d3}
+.surtitle{display:flex;align-items:center;gap:1.2em;font-size:clamp(12px,2vh,19px);letter-spacing:.36em;color:#ffdb90}
+#score{font:14px "Microsoft JhengHei",sans-serif;letter-spacing:.16em;color:#ffe9ca}
+#accept{background:linear-gradient(160deg,#fff3ce,#ffda87);border:1px solid #fff3de;color:#662e20;box-shadow:0 4px 24px #ffba3e38;width:auto;height:clamp(40px,6.2vh,58px);padding:0 34px;pointer-events:auto}
+#accept:hover{filter:brightness(1.07)}
+@keyframes giftTitle{from{transform:translateY(15px);opacity:0}to{transform:none;opacity:1}}
+#present.simple #prizeScene{display:none}
+#present.simple:before{content:attr(data-icon);position:absolute;top:50%;left:50%;font-size:min(26vw,26vh);transform:translate(-50%,-50%)}
+@media(max-height:530px){#rewardText{top:4%}#rewardBottom{bottom:2%}#score{font-size:11px}#accept{height:34px}}
+@media(prefers-reduced-motion:reduce){#present[open],#rewardText,#rewardBottom{animation:none}}
+html:has(body.explore),body.explore{overflow:hidden;overscroll-behavior:none}
+body.explore main{position:fixed;inset:0;height:100%;touch-action:none}
+#closeReader,.explore:not(.reading) #letters{display:none}
+.explore.reading #letters{position:fixed;inset:0;z-index:10;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;scroll-padding-top:60px}
+.explore.reading #closeReader{display:flex;position:fixed;top:max(12px,env(safe-area-inset-top));right:16px;width:44px;height:44px;z-index:3;border:1px solid #e4c38d9c;background:#031434ed;font-size:25px;letter-spacing:0}
+.explore.reading #letters article{animation-delay:0s}
+.explore.reading #letters #second{animation-delay:.18s}
+#town{width:132px;background:linear-gradient(115deg,#fff1bf,#ffca76);color:#442308;font-weight:700;text-shadow:0 1px 0 #fff6}
+#town[hidden],#travel,.explore header,.explore #town,.explore #hint:not(.mail,.progress),.flying footer,.flying #joystick,.flying #turn{display:none}
+.explore #travel{display:block}
+.explore main,.explore canvas#scene{touch-action:none}
+#travel{position:absolute;inset:0;z-index:2;pointer-events:none;--top:max(18px,env(safe-area-inset-top));--side:max(4vw,env(safe-area-inset-left))}
+#travel button,#joystick,#clue{position:absolute;box-shadow:0 3px 16px #0b1b4244;background:#091e42b8;border:1px solid #ffedbd99;backdrop-filter:blur(10px);color:#fff5d8}
+#travel button,#joystick{pointer-events:auto;touch-action:none}
+#travel button{width:110px;height:44px;font-size:15px}
+#travel #homeTown{top:var(--top);left:var(--side);width:44px}
+#fly{top:var(--top);right:var(--side)}
+#clue{left:50%;top:var(--top);transform:translateX(-50%);font:14px/22px "Microsoft JhengHei",sans-serif;white-space:nowrap;letter-spacing:.1em;padding:10px 18px;border-radius:40px}
+#joystick{left:var(--side);bottom:5%;width:clamp(100px,25vw,132px);aspect-ratio:1;border-radius:50%;background:#0a203d52}
+#joystick b{position:absolute;inset:29%;border:1px solid #fff5dacc;background:linear-gradient(145deg,#fff3ccde,#ffd99777);box-shadow:0 2px 6px #05163855;border-radius:50%}
+#joystick svg{width:100%;height:100%;stroke:#fffcdf;stroke-width:1.7;fill:none}
+#turn{right:var(--side);bottom:5%}
+#clue:empty{display:none}
+#status{z-index:4}
+.explore #status{top:18%;background:#091e42dd;border:1px solid #ffedbd9a}
+@media(min-width:781px){.explore #status{top:12%}}
+@media(max-width:850px){#turn,#joystick{bottom:max(108px,16vh)}}
+@media(max-width:780px){body:not(.explore) nav button:not(#town){width:15.8vw;flex-direction:column;gap:3px;height:47px;font-size:12px}#town{width:28vw;height:47px;font-size:14px}#clue{top:calc(var(--top) + 56px);font-size:13px;padding:5px 14px}}
+@media(max-height:480px){#clue{top:var(--top);font-size:12px}#turn,#joystick{bottom:16%}#joystick{width:90px}#town,body:not(.explore) nav button:not(#town){height:36px;flex-direction:row}#travel button{height:39px}}
+#style{position:absolute;z-index:2;top:max(12px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));padding:7px 14px;border:1px solid #e4c38d9c;border-radius:99px;background:#031434bf;color:#ffe7b5;font:15px/1.4 Winter,"Microsoft JhengHei",sans-serif;letter-spacing:.06em;text-decoration:none;pointer-events:auto}.explore #style{display:none}
+#travel #cabins{top:var(--top);left:calc(var(--side) + 54px);width:122px;color:#ffe2a2}
+#travel #enterCabin{bottom:19%;left:50%;transform:translateX(-50%);width:max-content;max-width:96vw;padding:0 21px;background:#ffe6ad;color:#47261e;font-weight:bold}
+#travel #enterCabin[hidden],.flying #travel #enterCabin,.flying #cabins,#book [hidden]{display:none}
+#book{width:100%;max-width:none;height:100%;max-height:none;position:fixed;inset:0;margin:0;padding:0;border:0;color:#fff0cb;background:#190f1c;overscroll-behavior:none;font-family:"Microsoft JhengHei","PingFang TC",sans-serif;letter-spacing:.04em;overflow:hidden}
+#book::backdrop{background:#120d1b}
+#book button{font:inherit;font-size:15px;letter-spacing:.05em;min-height:42px;height:auto;width:auto;flex-shrink:0;padding:8px 16px;border:1px solid #e1ad6273;background:#251526de;color:#ffeac3;touch-action:manipulation}
+#book button:hover{border-color:#ffe5ac;filter:brightness(1.12)}
+#book button:before,#travel #cabins:before,#travel #enterCabin:before{display:none}
+#book svg{width:100%;height:100%;fill:initial;stroke:none;display:block;transform:none;filter:none}
+#book p,#book h2{margin:0;padding:0;text-shadow:none}
+#book .directory{height:100%;overflow:auto;overscroll-behavior:contain;display:flex;padding:50px 17px;background:radial-gradient(ellipse at 50% 15%,#244759,#0d1b30 70%);text-align:center}
+#book .shelf{width:min(790px,100%);margin:auto}
+#book .shelf .leave{position:absolute;top:max(10px,env(safe-area-inset-top));right:14px;background:#102335}
+#book .scripty{font:clamp(34px,6vw,61px)/1.25 Christmas,cursive;color:#fad994}
+#book h2{font:bold 24px/1.4 "Songti TC",serif;letter-spacing:.12em;color:#ffecc9}
+#book .shelf p{font-size:14px;line-height:1.6;margin:8px 0 22px;color:#ffe9c0}
+#book .doors{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+#book .doors button{padding:14px;border:3px double #d7ad75;background:linear-gradient(120deg,#255545,#133e39);border-radius:9px;box-shadow:0 4px 7px #060c2088;gap:10px}
+#book .doors button:nth-child(3n + 2){background:linear-gradient(130deg,#963e3e,#692539)}
+#book .doors button:nth-child(3n){background:linear-gradient(130deg,#34456a,#1c2844)}
+#book .doors b{font:700 25px Georgia;color:#ffdc90}
+#book .doors small{margin-left:auto;color:#ffe5b3;font-size:17px}
+#book .inside{position:relative;height:100%;overflow:hidden;background:radial-gradient(ellipse at center,#633321,#160c19);touch-action:none;isolation:isolate;animation:arrive .48s ease-out}
+
+#book .inside:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at 50% 37%,transparent 45%,#1b07195c 80%,#16091dc9)}
+
+#book .photoView{z-index:3}
+
+
+
+#book .roomNav{position:absolute;inset:max(15px,env(safe-area-inset-top)) 4% auto;display:flex;justify-content:space-between;pointer-events:none}
+#book .roomNav button{pointer-events:auto}
+
+
+#book .pageNav,#book .photoTools{display:flex;align-items:center;gap:8px}
+#book .photomat img{max-width:100%;max-height:100%}
+#book .photoView{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;background:#140d19ed;backdrop-filter:blur(10px)}
+#book .photomat{width:min(92%,780px);height:65%;display:flex;justify-content:center;align-items:center}
+#book .photomat img{max-width:100%;max-height:100%;width:auto;height:auto}
+#book .photoView p{font-size:14px;padding:0 16px;text-align:center}
+#book .photoTools{flex-wrap:wrap;justify-content:center;gap:6px}
+#book .photoTools button{font-size:14px;padding:6px 10px}
+#book .photoTools button:disabled{opacity:.55}
+@keyframes arrive{from{opacity:0;transform:scale(1.06)}}
+
+@media(max-width:850px) and (orientation:portrait){#travel #enterCabin{bottom:calc(max(108px,16vh) + 54px);left:auto;right:var(--side);transform:none;font-size:14px;height:41px;padding:0 12px}}
+@media(max-aspect-ratio:1/1){
+
+
+
+ #book .doors{grid-template-columns:1fr 1fr;gap:8px}
+ #book .doors button{padding:10px 7px;font-size:14px;gap:6px}
+ #book .doors b{font-size:20px}
+ #book button{padding:7px 12px;font-size:14px}
+ #book .roomNav{inset-inline:3%}
+ #book .directory{padding-top:66px}
+}
+@media(max-aspect-ratio:3/5){
+
+
+
+
+
+}
+@media(max-width:370px){#book .doors button{font-size:12px;gap:3px}#book button{font-size:13px;padding:7px 9px}#book .pageNav{gap:5px}}
+@media(min-aspect-ratio:17/10){
+
+
+}
+@media(max-height:590px) and (orientation:landscape){
+
+
+
+ #book button{font-size:13px;min-height:36px;padding:6px 10px}
+ #book .photomat{height:54%}
+ #clue{display:none}
+}
+@media(prefers-reduced-motion:reduce){#book *,#book .inside{animation:none!important;transition:none!important}}
+#book .arcade{display:grid;grid-template-rows: max(70px,calc(env(safe-area-inset-top) + 55px)) minmax(0,1fr) auto;background:radial-gradient(ellipse,#4c2534,#190f20)}
+#book .arcade .roomNav{position:relative;inset:auto;grid-row:1;display:flex;align-items:center;padding:env(safe-area-inset-top) 3% 0;background:#171121eb;z-index:2;border-bottom:1px solid #ffd89180}
+#book .arcade h2{font-size:clamp(15px,3.8vw,23px);letter-spacing:.04em}
+#book .field{grid-row:2;display:grid;place-items:center;overflow:hidden;position:relative;isolation:isolate;container-type:size}
+#book .field svg.playArt{width:min(100cqw,95.238cqh);height:auto;aspect-ratio:400/420;overflow:visible}
+#book .playArt svg{width:revert;height:revert}
+#book .hit{cursor:pointer;outline:none}
+#book .hit:focus-visible,#book .hit:hover{filter:drop-shadow(0 0 6px #ffdb81)}
+#book .field:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 54%,#13082166 92%,#10071ac4)}
+#book .controls{grid-row:3;position:relative;padding:14px 12px max(14px,env(safe-area-inset-bottom));background:#211323ed;border-top:1px solid #d39260;z-index:1}
+#book .task,#book .pageNav{width:min(100%,570px);margin:auto;display:flex;gap:10px;align-items:center}
+#book .task{min-height:47px;margin-bottom:10px}
+#book .steps{white-space:nowrap;font:bold 19px Georgia;color:gold}
+#book .mission{font:16px/1.5 "Microsoft JhengHei",sans-serif}
+#book .next{margin-left:auto}
+#book .won .next{background:#ffd88a;color:#301c22}
+#book .won .field:after{box-shadow:inset 0 0 70px #ffbf5277}
+#book .won .mission{color:#ffe18e}
+#book .photoView{z-index:5}
+#book .arcade .picture{display:none}
+@media(max-width:460px){#book .roomNav button{font-size:13px;padding:6px 9px}#book .pageNav{gap:6px}#book .pageNav button{font-size:14px;padding:7px 10px}#book .arcade h2{font-size:14px}}
+@media(max-height:535px) and (orientation:landscape){
+ #book .arcade{grid-template-columns:60% 40%;grid-template-rows:52px 1fr}
+ #book .arcade .roomNav{grid-column:1/3}
+ #book .arcade .controls{grid-column:2;grid-row:2;display:flex;flex-direction:column;justify-content:center}
+ #book .arcade .task,#book .arcade .pageNav{flex-wrap:wrap;margin:8px 0}
+}
+
+body.crossing #travel,body.crossing footer,body.crossing #flakes,body.crossing #hint,body.crossing #status{display:none!important}
+#book:has(.arcade)::backdrop{background:transparent}
+#book:has(.arcade){background:transparent}
+#book .arcade{animation:throughDoor .48s ease-out}
+@keyframes throughDoor{from{opacity:0;transform:scale(1.13)}to{opacity:1;transform:none}}
+body:has(#book[open]) #travel,body:has(#book[open]) footer,body:has(#book[open]) #flakes,body:has(#book[open]) #status{visibility:hidden}
+#book .arcade .field{background:linear-gradient(#17233a,#322036)}
+#book .arcade .hit{touch-action:manipulation}
+#book .arcade .hit:active{filter:brightness(1.35)}
+@media(prefers-reduced-motion:reduce){#book .arcade{animation:none}}
+
+</style><style>@font-face{font-family:Winter;src:url("media/snow.woff2") format("woff2");font-display:swap}#travel button,#town,#clue,dialog.houses h2,dialog.houses p,dialog.houses button{font-family:Winter,"Microsoft JhengHei",sans-serif!important}dialog.houses h2{letter-spacing:.11em;font-size:25px!important}dialog.houses p{line-height:1.6;color:#f2dbb1;margin:8px auto 18px}dialog.houses button{font-size:clamp(14px,4vw,17px)!important;white-space:nowrap;line-height:1.4!important}dialog.houses button{height:auto!important;min-height:44px}dialog.houses button:before{display:none!important}dialog.houses::backdrop{background:#061320a8;backdrop-filter:blur(5px)}dialog.houses button:last-child{background:#742939!important;margin-top:13px!important}</style>
+
+<style>
+.explore footer{bottom:max(14px,env(safe-area-inset-bottom))}
+.explore #travel{--controls:calc(max(14px,env(safe-area-inset-bottom)) + 88px)}
+.explore #travel #joystick,.explore #travel #turn{bottom:var(--controls)}
+.explore #travel #enterCabin{bottom:calc(var(--controls) + 54px)}
+@media(max-width:600px){.explore #travel #enterCabin{left:auto;right:var(--side);transform:none;padding:0 10px;font-size:14px}.explore #travel #joystick{width:min(27vw,120px)}}
+@media(max-height:610px) and (orientation:landscape){.explore #travel{--controls:calc(max(14px,env(safe-area-inset-bottom)) + 54px)}.explore #travel #enterCabin{bottom:var(--controls)}}
+@media(max-height:480px){dialog.houses{padding:12px 22px!important}dialog.houses p{margin:4px auto 8px!important}dialog.houses button{padding:6px 0!important;margin:3px 1%!important}}
+</style>
+<style>#cover{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(circle at 50% 42%,#17335f,#04102b 70%);color:#ffe7b5;font:19px Winter,"Microsoft JhengHei",sans-serif;transition:opacity .8s}#cover b{font-weight:400;font-size:26px}#cover p{margin:0}#cover progress{width:210px;accent-color:#ffcb76}#cover a{color:#d6c39c;font-size:15px}#cover.gone{opacity:0;pointer-events:none}</style></head>
+<body><div id="cover"><b>Hannah　·　聖誕快樂</b><p>正在點亮真實版的雪夜</p><progress max="1" value="0"></progress><a href="./">回原版</a></div>
+<main>
+<div class="layer landscape"></div><div class="layer mist"></div>
+<img class="layer" id="poster" alt="" loading="lazy" src="media/poster.webp">
+<canvas id="scene" tabindex="0" aria-label="聖誕樹，左右拖曳或按方向鍵旋轉，點禮物或按 G 拆禮物，輕觸讓星光綻放"></canvas>
+<header><h1 lang="en">Merry Christmas</h1><p class="subtitle"><i class="rule"></i><b><span>Hannah</span> 聖誕快樂</b><i class="rule"></i></p></header>
+<canvas class="layer" id="flakes"></canvas>
+<div id="surprise" aria-hidden="true"><div class="seal">❄</div></div>
+<div id="status" role="status"></div>
+<a id="style" href="./">原版</a>
+<footer>
+<div id="hint"><svg viewBox="0 0 32 16"><path d="M5 4 1 8l4 4M27 4l4 4-4 4M2 8h8m12 0h8"/><circle cx="16" cy="8" r="3"/></svg>左右滑動轉樹・輕點拆禮物</div>
+<nav aria-label="雪景互動">
+<button id="lights" aria-label="切換燈色"><svg viewBox="0 0 24 24"><path d="M8.7 16.6c0-3.3-3.3-3.3-3.3-8.1a6.6 6.6 0 0 1 13.2 0c0 4.8-3.3 4.8-3.3 8.1zM9 19.5h6m-5 2.6h4m-2-5.5V11L9.5 8.6M12 11l2.5-2.4"/></svg>燈色</button>
+<button id="snow" aria-label="調整雪量"><svg viewBox="0 0 24 24"><path d="M12 1v22M2.5 6.5l19 11m-19 0 19-11M9 3.5 12 6.2l3-2.7M9 20.5l3-2.7 3 2.7M3.3 10.2l3.8-1.1-.9-3.8M20.7 13.8l-3.8 1.1.9 3.8M6.2 18.7l.9-3.8-3.8-1.1M17.8 5.3l-.9 3.8 3.8 1.1"/></svg>飄雪</button>
+<button id="fire" aria-label="綻放煙火"><svg viewBox="0 0 24 24"><path d="M11 3v5m0 6v6M3 11h4m8 0h5M5 5l3.3 3.3m5.5 5.5 3.7 3.7M5 17l3.3-3.3m5.5-5.5L16 6M19.4 1v5M17 3.5h5m-2 15v4m-2-2h4"/><circle cx="11" cy="11" r="1"/></svg>煙火</button>
+<button id="music" aria-pressed="false" aria-label="播放或暫停音樂"><svg viewBox="0 0 24 24"><path d="M9 18.5V5.4L21 3v13M9 9.3l12-2.4"/><ellipse cx="5.7" cy="18.8" rx="3.3" ry="2.45" transform="rotate(-16 5.7 18.8)"/><ellipse cx="17.7" cy="16.3" rx="3.3" ry="2.45" transform="rotate(-16 17.7 16.3)"/></svg>音樂</button>
+<button id="town">走進雪夜</button></nav></footer><img id="winterSky" hidden loading="lazy" src="media/winter.webp" alt=""><div id="travel"><button id="homeTown" aria-label="回到聖誕首頁"><svg viewBox="0 0 24 24"><path d="M2 11 12 2l10 9m-3-2v12h-5v-7h-4v7H5V9"/></svg></button><div id="clue" role="status"></div><button id="cabins">故事門牌簿</button><button id="enterCabin" hidden></button><button id="fly">搭雪橇</button><div id="joystick" aria-label="散步搖桿"><b></b><svg viewBox="0 0 100 100"><path d="M44 14l6-6 6 6m0 72-6 6-6-6M14 44l-6 6 6 6m72-12 6 6-6 6"/></svg></div><button id="turn">看聖誕樹</button></div></main>
+<dialog id="book" aria-label="聖誕故事小屋"></dialog>
+<script type="application/json" id="album">{}</script>
+<section id="letters" hidden aria-label="給 Hannah 的兩封信" tabindex="-1">
+<button id="closeReader" aria-label="關閉信件，回到小鎮">×</button>
+<div class="correspondence">
+<div class="ribbonline" aria-hidden="true"><svg viewBox="0 0 1000 900" preserveAspectRatio="none"><path d="M-50 445 C480 270 840 560 903 193 C936 8 606 207 760 372 S1038 500 1035 350 M-45 510 Q395 845 208 730 T331 490 720 710"/></svg></div>
+<article id="first">
+<button class="paperclip" aria-label="放大黃色聖誕樹便條"><img alt="手繪黃色聖誕樹便條" loading="lazy" src="media/note1.png"></button>
+<h2>Dear Hannah</h2>
+<div class="lines"><p>謝謝妳在我不開心的時候，總是陪我到處<span style="white-space:nowrap">喇低賽</span>，嘰嘰喳喳的<span style="white-space:nowrap">霹哩啪啦！</span></p>
+<p>幸好妳有來到這間公司，我才能遇到妳！</p></div>
+<div class="stamp" aria-hidden="true">❄</div></article>
+<article id="second">
+<button class="paperclip" aria-label="放大大家加油便條"><img alt="寫著大家加油的馬鈴薯便條" loading="lazy" src="media/note2.png"></button>
+<div class="lines"><p>沒有想到你要離職居然是先跟我說！我還蠻欣慰的，哼哼！</p>
+<p>你是一個很認真的人！也很聰明！</p>
+<p>然後又很為大家著想！</p>
+<p>雖然這個馬鈴薯寫著大家加油！</p>
+<p>但其實是我想跟你說一聲<em>加油！！！</em></p></div>
+<div class="stamp" aria-hidden="true">✧</div></article>
+</div>
+<button id="returnTree">↑　回到聖誕樹</button>
+</section>
+<dialog id="zoom"><img alt=""><button aria-label="關閉照片">×</button></dialog>
+
+<dialog id="present" aria-labelledby="rewardTitle">
+<canvas id="prizeScene" aria-hidden="true"></canvas>
+<div id="rewardText"><div class="surtitle"><i class="rule"></i><span id="rewardType">聖誕驚喜</span><i class="rule"></i></div>
+<h2 id="rewardTitle"></h2></div>
+<div id="rewardBottom"><button id="accept">收下禮物　♡</button><div id="score"></div></div>
+</dialog>
+<script defer src="real.js?v=mxyw6tgq"></script>
+<!-- The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+Copyright 2010 The Great Vibes Pro Project Authors (https://github.com/googlefonts/great-vibes)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+—————————————————————————————-
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+—————————————————————————————-
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting — in part or in whole — any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Copyright 2024 The LXGW WenKai Project Authors (https://github.com/lxgw/LxgwWenkaiTC) LXGWWenKaiTC-Regular.ttf: Copyright 2024 The LXGW WenKai Project Authors (https://github.com/lxgw/LxgwWenkaiTC) LXGWWenKaiTC-Bold.ttf: Copyright 2024 The LXGW WenKai Project Authors (https://github.com/lxgw/LxgwWenkaiTC)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+—————————————————————————————-
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+—————————————————————————————-
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting — in part or in whole — any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+ -->
+</body>
+</html>
