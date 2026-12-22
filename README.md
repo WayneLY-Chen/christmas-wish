@@ -21,7 +21,7 @@
 
 請用支援 WebGL 2 的瀏覽器開啟[官方網頁](https://waynely-chen.github.io/christmas-wish/)。音樂預設關閉，點選「音樂」後才會播放。重新整理頁面會重設拆禮物進度。
 
-網頁以 Three.js 製作聖誕樹、雪夜小鎮、角色與禮物模型，用 Canvas 繪製雪花和煙火，透過 Web Audio API 合成音樂。從「故事門牌簿」選擇八間回憶小屋，推門後可以自由探索或跟著故事玩小遊戲。小屋以 Blender 建模、Godot 執行，進屋時才載入。`preview.jpg` 是分享連結時使用的預覽圖。
+網頁以 Three.js 製作聖誕樹、雪夜小鎮、角色與禮物模型，用 Canvas 繪製雪花和煙火，透過 Web Audio API 合成音樂。從「故事門牌簿」選擇八間回憶小屋，推門後可以自由探索或跟著故事玩小遊戲。小屋以 Blender 建模、Godot 執行，走進雪夜後會先在背景下載。`preview.jpg` 是分享連結時使用的預覽圖。
 
 專案使用 Great Vibes 和霞鶩文楷繁體版（LXGW WenKai TC）。第三方程式庫與字型授權條款收錄在 `index.html` 與 `media/FONT-LICENSE.txt`。另見 [Godot 授權](https://godotengine.org/license/)。
 
