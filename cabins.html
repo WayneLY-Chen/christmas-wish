@@ -4,7 +4,7 @@
 body{margin:0;background:#122137;color:#fff3d2;font:15px "Microsoft JhengHei",sans-serif;overflow:hidden}
 canvas,#touch,#loading{position:fixed;inset:0;width:100%;height:100%;outline:0}
 #touch{background:linear-gradient(#10112445,transparent 19%,transparent 75%,#0e15254d)}
-button,#title,#quest,#message,#card{background:#152533dc;border:1px solid #ffda9187;color:inherit;border-radius:26px;box-shadow:0 4px 14px #16132736;backdrop-filter:blur(8px);padding:11px 16px}
+button,#title,#quest,#message,#card{background:#152533ea;border:1px solid #ffda9187;color:inherit;border-radius:26px;box-shadow:0 4px 14px #16132736;padding:11px 16px}
 button{font:inherit;cursor:pointer;min-height:44px}
 button:active{filter:brightness(1.27)}
 header{position:fixed;inset:max(14px,env(safe-area-inset-top)) 4vw auto;display:flex;align-items:center;gap:9px;pointer-events:none}
@@ -120,7 +120,7 @@ button,#title{white-space:nowrap;line-height:1.4}
 <div id="cinema" hidden><article><div id="sceneName"></div><p id="speech" aria-live="polite"></p><div id="route"><span id="dots"></span><button id="act"></button></div></article></div>
 <dialog id="panel"><h2 id="heading"></h2><div id="inside"></div><button id="close">回到小屋</button></dialog>
 <div id="loading"><b>Hannah　·　聖誕村</b><h1>八間回憶小屋</h1><span id="loadText">正在點亮小屋的燈火</span><progress id="bar"></progress></div>
-<script src="room.js?v=5930d5ea"></script><script>
+<script src="room.js?v=6f94c6f9"></script><script>
 const $=id=>document.getElementById(id),say=(...a)=>window.postCommand?.(...a)
 let context,timer,key='',opened=false,letters=0,stage=0,joy,drag
 const audio=()=>{try{context??=new AudioContext();context.resume()}catch{}}
@@ -191,6 +191,8 @@ window.postEvent=(k,v)=>{
  if(k==='target'){$('use').hidden=!v;$('use').textContent=({door:'推開門',pipi:'摸摸皮皮',hong:'摸摸洪小狗',left:'探索左邊',right:'探索右邊'})[v]||scenes[room][3]}
  if(k==='open'){chime();$('quest').textContent='點'+['畫架','聖誕樹','相機','摩天輪','長椅','花攤','車尾','望遠鏡'][room]+'玩遊戲'}
  if(k==='bark')bark(v)
+ if(k==='leave'&&parent!==window)$('reset').click()
+ if(k==='loading'){$('loading').hidden=!v;$('loadText').textContent=typeof v==='string'?v:'正在點亮小屋的燈火'}   // 真實版換房間時要下載
  if(k==='play'&&!panel.open){if(v==='right')memory();else game()}
 }
 function memory(){
@@ -311,11 +313,12 @@ window.addEventListener('keyup',e=>{keys.delete(e.code);keyStick()})
 window.addEventListener('blur',()=>{keys.clear();keyStick();stop()})
 if(parent!==window){$('reset').textContent='回村';$('reset').onclick=()=>parent.postMessage({leave:room},location.origin)}
 // 在村裡先準備好，推門時直接出現
-let ready=false
+let ready=false,soon=null,asked=!new URLSearchParams(location.search).has('warm')
 room=(window.frameElement?.dataset.number||new URLSearchParams(location.search).get('room')||1)-1
-window.enterRoom=i=>{room=i;if(ready){say('pause',false);select(i)}}
+window.enterRoom=i=>{room=i;asked=true;if(ready){say('pause',false);select(i)}}
+window.prepareRoom=i=>{soon=i;say('prepare',i)}   // 真實版：走近哪一間就先下載哪一間
 window.sleepRoom=()=>{if(panel.open)closePanel();stop();keys.clear();keyStick();say('pause',true)}
-createRoom($('canvas'),postEvent).then(command=>{window.postCommand=command;ready=true;$('loading').hidden=true;select(room)})
+createRoom($('canvas'),postEvent).then(command=>{window.postCommand=command;ready=true;$('loading').hidden=true;if(asked)select(room);else if(soon!==null)say('prepare',soon)})
  .catch(e=>{$('loading').textContent='小屋載入失敗，請檢查網路後重新整理';console.error(e)})
 </script></body></html>
 

@@ -1,0 +1,328 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no"><title>八間回憶小屋 · Hannah 的聖誕村</title>
+<style>
+*{box-sizing:border-box;touch-action:none;user-select:none;-webkit-user-select:none}
+body{margin:0;background:#122137;color:#fff3d2;font:15px "Microsoft JhengHei",sans-serif;overflow:hidden}
+canvas,#touch,#loading{position:fixed;inset:0;width:100%;height:100%;outline:0}
+#touch{background:linear-gradient(#10112445,transparent 19%,transparent 75%,#0e15254d)}
+button,#title,#quest,#message,#card{background:#152533ea;border:1px solid #ffda9187;color:inherit;border-radius:26px;box-shadow:0 4px 14px #16132736;padding:11px 16px}
+button{font:inherit;cursor:pointer;min-height:44px}
+button:active{filter:brightness(1.27)}
+header{position:fixed;inset:max(14px,env(safe-area-inset-top)) 4vw auto;display:flex;align-items:center;gap:9px;pointer-events:none}
+header button{pointer-events:auto}
+#title{font:600 17px Georgia,serif;letter-spacing:2px;margin-right:auto}
+b{color:#ffd583}
+#quest,#message{position:fixed;left:50%;transform:translateX(-50%);text-align:center;max-width:92vw;width:max-content;pointer-events:none;line-height:1.55}
+#quest{top:max(15px,env(safe-area-inset-top))}
+#message{bottom:24%;background:#4c2424ed}
+#stick{position:fixed;left:5vw;bottom:max(6%,env(safe-area-inset-bottom));width:clamp(109px,26vw,138px);aspect-ratio:1;border:1px solid #fff1caa1;border-radius:100%;background:radial-gradient(#1231,#14213870);display:grid;place-items:center;box-shadow:inset 0 0 20px #fff2}
+#stick i{display:block;width:44%;aspect-ratio:1;border-radius:100%;background:radial-gradient(at 37% 29%,#fff4cbed,#e7b56d9c);border:1px solid #ffefc9;box-shadow:0 5px 13px #15172366}
+#stick:after{content:'⌃';font:20px Georgia;position:absolute;top:3px}
+#use{position:fixed;right:5vw;bottom:max(8%,env(safe-area-inset-bottom));padding:14px 23px;color:#392319;background:linear-gradient(#ffefb9,#efb969);font-weight:bold;font-size:17px}
+#card{position:fixed;right:5%;bottom:calc(9% + 65px);pointer-events:none;background:#ffeac2;color:#733020;transform:rotate(-4deg);border-radius:5px;letter-spacing:.06em}
+#loading{display:grid;place-content:center;justify-items:center;background:radial-gradient(ellipse at center,#234f55,#0f182b);z-index:4;text-align:center}
+h1{font:italic 44px Georgia;color:#ffdfa0;margin:12px}
+progress{margin:24px;accent-color:#ffd676}
+#help{margin:auto;color:inherit;background:#192938;border:1px solid #f2c079;border-radius:22px;width:min(390px,91vw);line-height:1.85;padding:26px}
+#help::backdrop{background:#081526ab}#help button{width:100%}
+[hidden]{display:none!important}
+@media(max-width:880px){#quest{top:calc(max(14px,env(safe-area-inset-top)) + 55px);padding:7px 14px;font-size:14px}header button{font-size:14px;padding:8px 13px}}
+@media(max-height:500px){#quest{top:auto;bottom:4%;max-width:46vw;font-size:12px}#stick{width:93px}#message{bottom:20%}}
+#enterStory{position:fixed;bottom:5%;left:50%;transform:translateX(-50%);background:linear-gradient(#9b3941,#792330);box-shadow:0 3px 16px #110e2b71,inset 0 0 0 3px #862932,inset 0 0 0 4px #f5ca8575;letter-spacing:2px;font-weight:700;padding:16px 24px}
+#cinema{position:fixed;inset:auto 0 0;pointer-events:none;padding:86px 5vw max(22px,env(safe-area-inset-bottom));background:linear-gradient(transparent,#09152bed 42%,#0b1226)}
+#cinema article{width:min(100%,620px);margin:auto}
+#sceneName{color:#ffd789;font:600 14px Georgia,serif;letter-spacing:.14em}
+#speech{font:18px/1.65 "Songti TC",serif;margin:10px 0 17px;min-height:3.3em;color:#fff6df}
+#act{background:#ffda91;color:#472322;font-weight:bold;pointer-events:auto;min-width:137px}
+#route{display:flex;align-items:center;justify-content:space-between}
+#dots{letter-spacing:4px;color:#ffdb92}
+.story #stick,.story #use,.story #quest,.story #reset,.story #guide,.story #card,.story #enterStory{display:none}
+.story #message{bottom:32%;font-size:13px}
+.story #touch{background:radial-gradient(ellipse at center,transparent 43%,#070d2359 95%)}
+.story #title{font-size:14px}
+@media(max-width:610px){#enterStory{bottom:max(18px,env(safe-area-inset-bottom));font-size:15px;padding:12px 19px}#use{bottom:13%}#stick{bottom:11%}#card{bottom:calc(13% + 58px)}#speech{font-size:16px}}
+@media(max-height:540px){#cinema{padding:40px 4vw 10px}#speech{font-size:14px;margin:3px 0;min-height:0}#act{position:absolute;right:4%;bottom:10px}#cinema article{margin:0;width:70%}#dots{display:none}#enterStory{bottom:18%}}
+
+dialog{color:#472932;border:4px double #c88e53;border-radius:17px;background:#fff4da;padding:20px;width:min(470px,94vw);max-height:92dvh;overflow:auto;text-align:center}
+dialog::backdrop{background:#0c1525ac;backdrop-filter:blur(5px)}
+dialog,dialog *{touch-action:pan-y}
+dialog button{background:#7c2939;color:#fff6dc;margin:4px;padding:10px 14px}
+dialog h2{font:700 21px Georgia,serif;letter-spacing:.08em;margin:4px auto 15px}
+dialog p{line-height:1.7;white-space:pre-wrap;text-align:left;margin:12px 0}
+#media>*{display:block;margin:auto;max-width:100%;max-height:48dvh;object-fit:contain;border:6px solid white;box-shadow:0 5px 13px #3e292533}
+video{touch-action:auto;width:100%;aspect-ratio:268/154;background:#111}
+#grid{display:grid;grid-template-columns:1fr 1fr}
+#grid button{border-radius:10px;background:#254841;font-size:14px;padding:12px 3px}
+#grid b{display:block;font:italic 20px Georgia;margin-bottom:6px}
+#board{position:relative;overflow:hidden;background:#203e50;border-radius:14px;padding:14px;color:#fff5cf;margin-bottom:14px}
+#board button{font-size:23px;border-radius:14px;background:#fff4de;color:#382036;min-width:48px}
+#board button:disabled{opacity:.45}
+#board canvas{position:static;display:block;touch-action:none;width:100%;height:auto;background:#fff1bc;border-radius:8px}
+#board .small{font-size:15px}
+#board .orb{position:absolute;padding:0;border-radius:50%;height:46px}
+#task{text-align:center}
+#title{white-space:nowrap}
+@media(max-width:570px){#title{font-size:14px;letter-spacing:0;padding:10px}header{gap:5px}header button{padding:7px 9px;font-size:13px}#enterStory{white-space:nowrap}dialog{padding:14px}}
+@media(max-height:530px){#media>*{max-height:65dvh}#board canvas{max-width:250px;margin:auto}}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body,dialog,button,#speech,#sceneName,#title,dialog h2,#grid b{font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif}
+button,#title{white-space:nowrap;line-height:1.4}
+#speech,#words,#task,#quest,dialog p,dialog h2{white-space:normal;line-break:strict;word-break:normal;overflow-wrap:break-word;text-wrap:pretty}
+#speech,#task,dialog h2{text-wrap:balance}
+#words{font-size:16px;line-height:1.85;letter-spacing:.025em;margin:16px auto;max-width:25em}
+#grid b{font-size:16px;font-style:normal}
+#flowers{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:10px}
+#flowers button{margin:0;padding:8px 3px;width:62px}
+#flowers span{display:block;font-size:14px;line-height:1.6}
+@media(max-width:950px){#quest{top:calc(max(14px,env(safe-area-inset-top)) + 55px);bottom:auto}}
+@media(max-width:460px){.story header{display:grid;grid-template-columns:1fr auto auto;gap:6px}.story #title{grid-column:1/-1;justify-self:start}.story #backStory{justify-self:start}#flowers button{width:27%}#title{font-size:13px;padding:8px}header button{padding:7px 8px}#board{padding:10px}}
+@media(max-height:540px){#cinema article{width:100%;display:grid;grid-template-columns:1fr auto;gap:0 14px}#route{grid-column:2;grid-row:1/3}#act{position:static}#speech{grid-column:1}#quest{top:auto;bottom:3%;max-width:42vw}#enterStory{bottom:21%}}
+#bulbs,#lightKeys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:min(100%,202px);margin:0 auto}
+#bulbs span{display:grid;place-items:center;height:48px;font-size:26px;line-height:1}
+#board #lightKeys button{margin:0;padding:0;height:54px;min-width:0}
+#panel:has(#bulbs) #task{min-height:3.4em;display:grid;place-items:center}
+@font-face{font-family:Winter;src:url("media/snow.woff2") format("woff2");font-display:swap}
+#panel,#panel button,#panel h2,#panel p,#grid b,#title,header button,#quest,#message,#enterStory,#act,#sceneName,#speech,#use,#loading h1{font-family:Winter,"PingFang TC","Microsoft JhengHei",sans-serif;font-weight:400}
+#panel{background:radial-gradient(ellipse at top,#fffdf5,#fff3d8);border:1px solid #cc9d57;box-shadow:inset 0 0 0 5px #fff8e8,inset 0 0 0 6px #dfc59b,0 18px 64px #05142388;padding:clamp(18px,5vw,29px);color:#4c2b29}
+#heading{font-size:clamp(21px,5.6vw,26px);line-height:1.4;color:#772e37;letter-spacing:.07em;margin:0 0 14px;text-wrap:balance}
+#heading:before{content:"──  ✦  ──";display:block;letter-spacing:3px;font:13px Georgia;color:#ad763c;margin:0 auto 9px}
+#inside p,#task,#words{font-size:clamp(17px,4.6vw,19px);line-height:1.75;letter-spacing:.02em}
+#words{margin:18px auto 14px;padding:0 3px;text-wrap:pretty}
+#media>*{max-height:43dvh;border-radius:4px}
+#inside>button,#close{font-size:16px;padding:10px 17px;margin:4px;letter-spacing:.04em}
+#close{background:transparent;color:#724037;box-shadow:none;border:none;text-decoration:underline;text-underline-offset:5px}
+#panel:has(#board) #task{font-size:16px;line-height:1.6}
+#panel:has(#bulbs) #task{min-height:3.2em}
+#grid b{font-size:14px;letter-spacing:.08em}
+#grid button{font-size:16px;line-height:1.3}
+#board button{font-family:"Segoe UI Emoji","Apple Color Emoji",sans-serif}
+#board button.small,#flowers span{font-family:Winter,sans-serif}
+#speech{font-size:clamp(18px,4.8vw,21px);line-height:1.65;letter-spacing:.025em}
+#sceneName{font-size:16px;letter-spacing:.09em}
+#cinema article{max-width:560px}
+#act,#enterStory,#use{font-size:17px}
+@media(max-height:540px){#speech{font-size:16px}#heading:before{display:none}}
+@media(max-width:380px){#inside>button,#close{padding:9px 12px}#grid button{font-size:15px}#media>*{max-height:35dvh}}
+@media(max-height:540px) and (orientation:landscape){
+ #panel{width:min(780px,94vw);max-height:96dvh;padding:12px 22px}
+ #heading{font-size:20px;margin:4px 0 8px}
+ #inside{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);grid-auto-rows:min-content;align-content:center;align-items:center;gap:2px 18px}
+ #board,#media,#grid{grid-column:1;grid-row:1/6;margin:0}
+ #media>*{max-height:66dvh}
+ #task,#words,#inside>p,#inside>button{grid-column:2;margin:4px 0}
+ #words{font-size:16px;line-height:1.65}
+ #close{position:absolute;top:8px;right:14px;margin:0}
+}</style></head><body>
+<canvas id="canvas" tabindex="0"></canvas><div id="touch"></div>
+<header><div id="title"><b>01</b>　馬鈴薯畫室</div><button id="backStory" hidden>自由探索</button><button id="reset">回門口</button><button id="guide">八間小屋</button></header>
+<div id="quest">點門推開，再用搖桿往前走</div><div id="message" hidden role="status"></div>
+<div id="stick" aria-label="移動搖桿"><i></i></div><button id="use" hidden></button><div id="card" hidden></div>
+<button id="enterStory">✦ 沉浸式故事</button>
+<div id="cinema" hidden><article><div id="sceneName"></div><p id="speech" aria-live="polite"></p><div id="route"><span id="dots"></span><button id="act"></button></div></article></div>
+<dialog id="panel"><h2 id="heading"></h2><div id="inside"></div><button id="close">回到小屋</button></dialog>
+<div id="loading"><b>Hannah　·　聖誕村</b><h1>八間回憶小屋</h1><span id="loadText">正在點亮小屋的燈火</span><progress id="bar"></progress></div>
+<script src="rooms.js?v=mxzesrpn"></script><script>
+const $=id=>document.getElementById(id),say=(...a)=>window.postCommand?.(...a)
+let context,timer,key='',opened=false,letters=0,stage=0,joy,drag
+const audio=()=>{try{context??=new AudioContext();context.resume()}catch{}}
+function chime(tone=660,delay=0,vol=.08){
+ if(!context)return
+ const o=context.createOscillator(),g=context.createGain(),t=context.currentTime+delay
+ o.frequency.value=tone;o.connect(g);g.connect(context.destination);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+.95);o.start(t);o.stop(t+1)
+}
+function note(s){clearTimeout(timer);$('message').hidden=false;$('message').textContent=s;timer=setTimeout(()=>$('message').hidden=true,2450)}
+
+const names=["馬鈴薯畫室","聖誕樹工坊","限動咖啡館","鬼臉耶誕城","小雪長椅","冬日花市","綁花電影院","未來相館"]
+const words=[
+'畫畫比賽其實是我故意畫一顆馬鈴薯跟妳比賽 ㄌㄩㄝ 這樣我們才有故事延展性！',
+'這次是聖誕節比賽！妳看我的聖誕樹明明就很好看！為甚麼大家都說妳的贏了！！不公平！但是！好啦就給妳贏！反正我贏過一次了 ㄌㄩㄝ！',
+'好可愛哦 好漂亮哦 為什麼人可以這麼可愛呢＞＜ 遲早把妳追到手！',
+'去耶誕城！是不是妳早就預謀好了啊，怎麼感覺我一隻小白兔就這樣被騙走！阿怎麼右上角有吳宗憲！！',
+'妳在俏皮什麼 我還問妳是不是要牽我的手 是不會說要哦！還跟我躺在椅子上看小雪　結果發現我們跟小雪的故事超級像 什麼鬼阿！',
+'買到花了我等一下綁好要送給妳！希望妳會喜歡我插的花！雖然我覺得我用的很差勁　但是意外的好看吧！！！',
+'我們是停車場怪人！直接在這邊給他熊熊綁起來欸 ！有沒有搞錯！但是想到我等一下要跟妳說的話我就很緊張！',
+'我們的照片目前只有這樣＞＜　希望未來我們的照片會越來越多！！']
+const scenes=[
+['第一場比賽，題目藏在畫架上。','皮皮叼來一盒彩色筆。兩張紙，怎麼都畫了圓滾滾的東西？','換妳添上最後一筆，看看當時我們畫了什麼。','畫顆馬鈴薯'],
+['上一場還沒分出高下，第二張挑戰書就來了。','洪小狗繞著樹跑，燈泡全掉下來了。','把彩燈掛回去，再來評評理。','掛上彩燈'],
+['比賽告一段落。咖啡館的窗邊，藏著一則快要消失的限時動態。','皮皮盯著桌上的相機。趁畫面還在，幫我對好焦。','只有一瞬間，也想把它留下來。','按下快門'],
+['燈一亮，我們就走進耶誕城了。','洪小狗發現了兩副一模一樣的鬼臉眼鏡。','找出成對的表情。看照片時，記得留意右上角。','翻牌配對'],
+['同一晚，摩天輪的燈漸漸遠了。','皮皮在長椅邊停下來，鼻尖落了一點雪。','先陪我在這裡坐一會兒，接住三片小雪。','接住小雪'],
+['花市開門了。今天有一束花，要親手送出去。','洪小狗把花單放到妳腳邊，還差三朵。','照花單挑好花，就能出發去下一站。','挑一束花'],
+['買好花了。下一站居然是停車場。','皮皮守著車尾，洪小狗看著打結的緞帶。','繞一圈、穿過去、拉緊。綁好就一起看那天的影片。','綁好緞帶'],
+['走到最後一間，相館裡還亮著燈。','兩隻小狗都坐下了。牠們在等下一張合照。','把星星連起來，替下一段回憶留個位置。','連起星光']]
+let room=0,inStory=false,frame=0,token=0
+const panel=$('panel'),inside=$('inside'),num=i=>'第'+'一二三四五六七八'[i]+'間',title=()=>num(room)+' · '+names[room]
+function bark(id){barkSound(id);note(id==='pipi'?'皮皮　汪汪！':'洪小狗　汪！')}
+function btn(parent,label,fn,cls=''){let b=document.createElement('button');b.textContent=label;b.className=cls;b.onclick=fn;parent.append(b);return b}
+function clear(){token++;cancelAnimationFrame(frame);inside.querySelector('video')?.pause();inside.replaceChildren()}
+function modal(label){clear();stop();keys.clear();keyStick();say('pause',true);$('heading').textContent=label;if(!panel.open)panel.showModal();panel.scrollTop=0}
+function closePanel(){clear();panel.close();say('pause',false)}
+$('close').onclick=closePanel
+panel.oncancel=e=>{e.preventDefault();closePanel()}
+function select(i,story=false){
+ if(panel.open)closePanel()
+ if(inStory)toggle()
+ room=i;stop();say('room',i);$('title').innerHTML='<b>0'+(i+1)+'</b>　'+names[i];$('quest').textContent='點門推開，再用搖桿往前走';$('use').hidden=true;$('message').hidden=true
+ if(parent!==window)say('inside')
+ if(story)toggle()
+}
+$('reset').onclick=()=>select(room)
+$('guide').onclick=()=>{
+ modal('Hannah 的聖誕村')
+ inside.innerHTML='<div id="grid"></div><p>點門推開，左下搖桿移動，拖曳轉頭。靠近後點主景玩遊戲，點小狗聽牠叫。電腦也可用方向鍵移動、按 E 互動。</p>'
+ names.forEach((n,i)=>{let b=btn($('grid'),n,()=>select(i,inStory));let done=false;try{done=!!localStorage.getItem('snow8-'+i)}catch{}b.innerHTML='<b>'+num(i)+(done?' ✦':'')+'</b>'+n})
+ btn(inside,'查看本間回憶',memory);btn(inside,'玩本間遊戲',game)
+}
+function scene(n){
+ stage=n;let s=scenes[room]
+ $('sceneName').textContent=title();$('speech').textContent=s[n];$('dots').textContent=[0,1,2].map(i=>i===n?'●':'○').join(' ')
+ $('act').textContent=['跟著小狗','走近看看',s[3]][n]
+ if(n)say('step',n)
+}
+function toggle(){
+ stop();keys.clear();keyStick();say('story');inStory=!inStory;document.body.classList.toggle('story',inStory)
+ if(parent!==window)$('reset').style.display='inline-block'
+ $('guide').style.display='inline-block';$('backStory').hidden=$('cinema').hidden=!inStory;$('use').hidden=true
+ if(inStory)scene(0)
+}
+$('enterStory').onclick=$('backStory').onclick=toggle
+$('act').onclick=()=>stage<2?scene(stage+1):game()
+window.postEvent=(k,v)=>{
+ if(k==='target'){$('use').hidden=!v;$('use').textContent=({door:'推開門',pipi:'摸摸皮皮',hong:'摸摸洪小狗',left:'探索左邊',right:'探索右邊'})[v]||scenes[room][3]}
+ if(k==='open'){chime();$('quest').textContent='點'+['畫架','聖誕樹','相機','摩天輪','長椅','花攤','車尾','望遠鏡'][room]+'玩遊戲'}
+ if(k==='bark')bark(v)
+ if(k==='leave'&&parent!==window)$('reset').click()
+ if(k==='loading'){$('loading').hidden=!v;$('loadText').textContent=typeof v==='string'?v:'正在點亮小屋的燈火'}   // 真實版換房間時要下載
+ if(k==='play'&&!panel.open){if(v==='right')memory();else game()}
+}
+function memory(){
+ modal(title())
+ inside.innerHTML='<div id="media">'+(room===6?'<video controls playsinline preload="metadata" src="media/7.mp4#t=0.01"></video>':'<img alt="'+names[room]+'" src="media/'+(room+1)+(room===7?'.svg':'.png')+'">')+'</div><p id="words"></p>'
+ $('words').textContent=words[room]
+ if(room===6){
+  const video=inside.querySelector('video'),hush=on=>parent.postMessage({hush:on},location.origin)
+  video.onplay=()=>hush(true);video.onpause=()=>hush(false)
+  video.play().catch(()=>{})
+ }
+ btn(inside,room===7?'回第一間':'下一間　›',()=>select((room+1)%8,inStory))
+ btn(inside,'再玩一次',game)
+}
+
+function game(){
+ modal(scenes[room][3])
+ const run=token
+ inside.innerHTML='<p id="task"></p><div id="board"></div>'
+ const b=$('board'),task=$('task'),hint=s=>task.textContent=s
+ const skip=btn(inside,room===6?'直接看影片':'直接看回憶',memory)
+ function win(){
+  if(token!==run)return
+  token++;cancelAnimationFrame(frame);try{localStorage.setItem('snow8-'+room,'1')}catch{}
+  ;[523,659,784,1046].forEach((f,i)=>chime(f,i*.11))
+  hint('✦　收集到第 '+(room+1)+' 枚雪花章');b.inert=true
+  skip.textContent=room===6?'播放綁花影片':'打開回憶';skip.focus()
+ }
+ let n=0
+ function orb(label,x,y,fn){let a=btn(b,label,fn,'orb');a.style.left=x+'%';a.style.top=y+'%';a.style.transform='translate(-50%,-50%)';return a}
+ switch(room){
+ case 0:{
+  hint('沿虛線畫一顆馬鈴薯，再幫它畫上表情。')
+  let c=document.createElement('canvas');c.width=600;c.height=390;b.append(c)
+  const p=c.getContext('2d');p.strokeStyle='#cda96d';p.setLineDash([9,12]);p.lineWidth=4;p.beginPath();p.ellipse(300,193,186,137,-.32,0,Math.PI*2);p.stroke()
+  p.setLineDash([]);p.lineWidth=7;p.lineCap='round';p.strokeStyle='#463446'
+  let pen=false,dist=0
+  function draw(e){let r=c.getBoundingClientRect(),x=(e.clientX-r.left)*600/r.width,y=(e.clientY-r.top)*390/r.height
+   if(!pen){p.beginPath();p.moveTo(x,y)}else{dist+=Math.hypot(x-pen.x,y-pen.y);p.lineTo(x,y);p.stroke()}
+   pen={x,y};ok.disabled=dist<140}
+  c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);draw(e)};c.onpointermove=e=>{if(pen)draw(e)};c.onlostpointercapture=()=>pen=false
+  btn(b,'重畫',game,'small');let ok=btn(b,'畫好了',win,'small');ok.disabled=true;break}
+ case 1:{
+  const instruction='照上排順序，由左到右點選下方彩燈。'
+  hint(instruction)
+  b.innerHTML='<div style="font-size:80px">🎄</div><div id="bulbs" aria-live="polite"></div><div id="lightKeys"></div>'
+  const seq=['🔴','🟡','🔵'].sort(()=>Math.random()-.5)
+  const slots=seq.map(l=>{const slot=document.createElement('span');slot.textContent=l;$('bulbs').append(slot);return slot})
+  for(const l of ['🔴','🔵','🟡'])btn($('lightKeys'),l,()=>{
+   if(l!==seq[n])return hint('下一盞是 '+seq[n])
+   hint(instruction);chime(520+n*130);slots[n++].textContent='✨'
+   if(n===3)win()
+  });break}
+ case 2:{
+  hint('當光點進入金色框時按快門。')
+  b.innerHTML='<div style="font-size:64px">📷</div><div style="background:linear-gradient(90deg,#fff2 34%,#deb065 34% 66%,#fff2 66%);margin:12px;height:32px"><div id="lens" style="position:relative;width:12px;height:32px;background:white;border-radius:8px"></div></div>'
+  let x;function move(t){x=48+45*Math.sin(t*.0023);$('lens').style.left=x+'%';frame=requestAnimationFrame(move)}move(performance.now())
+  btn(b,'快門',()=>Math.abs(x-48)<16?win():hint('差一點！等光點回來再按。'),'small');break}
+ case 3:{
+  hint('翻出三對一樣的鬼臉。');b.style.display='grid';b.style.gridTemplateColumns='repeat(3,1fr)'
+  let prev,lock=false
+  for(let l of Array.from('🤪😜🤓🤓🤪😜').sort(()=>Math.random()-.5)){
+   let a=btn(b,'？',()=>{if(lock||prev===a)return;a.textContent=l
+    if(!prev){prev=a;return}
+    if(prev.textContent===l){a.disabled=prev.disabled=true;prev=null;chime();if(++n===3)win()}
+    else{lock=true;setTimeout(()=>{prev.textContent=a.textContent='？';prev=null;lock=false},600)}})
+  }break}
+ case 4:{
+  hint('點三片飄下來的雪花。');b.style.height='235px'
+  let flakes=[14,38,62,86].map(x=>orb('❄',x,0,()=>{chime(450+n*160);hint('手心的小雪　'+(++n)+' / 3');if(n===3)win()}))
+  function fall(t){flakes.forEach((a,i)=>a.style.top=((t*.025+i*27)%128-14)+'%');frame=requestAnimationFrame(fall)}fall(performance.now());break}
+ case 5:{
+  hint('花單上有兩朵鬱金香、一朵雛菊。')
+  b.innerHTML='<div id="vase" style="font-size:38px">🏺</div>'
+  let arr=[]
+  const flowers=document.createElement('div');flowers.id='flowers';b.append(flowers)
+  for(let l of ['🌷','🌹','🌻','🌷','🌼']){let a=btn(flowers,l,()=>{if(l==='🌹'||l==='🌻')return hint('這朵先留在花市，找兩朵鬱金香和一朵雛菊。');a.disabled=true;arr.push(l);$('vase').textContent=arr.join('');chime();if(arr.length===3)win()})
+   const label=document.createElement('span');label.textContent=({'🌷':'鬱金香','🌹':'玫瑰','🌻':'向日葵','🌼':'雛菊'})[l];a.append(label)
+  }break}
+ case 6:{
+  hint('從左往右滑，再往下、往左，綁個蝴蝶結。')
+  b.style.touchAction='none';b.innerHTML='<div style="font-size:64px">💐</div><div id="path" style="font-size:36px">→　↓　←</div>'
+  let start
+  function knot(d){if(d!==[1,2,0][n])return hint('沿著亮著的箭頭再試一次。');chime(430+170*n);$('path').textContent=['↓　←','←','🎀'][n++];if(n===3)win()}
+  b.onpointerdown=e=>{if(e.target.closest('button'))return;start=[e.clientX,e.clientY];b.setPointerCapture(e.pointerId)}
+  b.onpointerup=e=>{if(!start)return;let x=e.clientX-start[0],y=e.clientY-start[1];start=null;if(Math.hypot(x,y)>20)knot(Math.abs(x)>Math.abs(y)?+(x>0):y>0?2:3)}
+  ;['←','→','↓'].forEach((v,i)=>btn(b,v,()=>knot(i)));break}
+ case 7:{
+  hint('從 1 到 6 依序連起夜空的星星。');b.style.height='260px'
+  let pts=[[50,34],[29,15],[14,44],[50,83],[86,44],[71,15]]
+  b.innerHTML='<svg viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%"><polyline id="line" stroke="#ffd372" stroke-width="1" fill="none"/></svg>'
+  pts.forEach(([x,y],i)=>{let a=orb(i+1,x,y,()=>{if(i!==n)return hint('下一顆是 '+(n+1)+' 號星。');a.textContent='✦';chime(440+i*88);n++;$('line').setAttribute('points',pts.slice(0,n).concat(n===6?[pts[0]]:[]).join(' '));if(n===6)win()})});break}
+ }
+}
+const stick=$('stick'),touch=$('touch')
+function move(e){
+ const b=stick.getBoundingClientRect(),r=b.width*.31,x=e.clientX-b.left-b.width/2,y=e.clientY-b.top-b.height/2,d=Math.max(r,Math.hypot(x,y))
+ stick.firstElementChild.style.transform='translate('+r*x/d+'px,'+r*y/d+'px)';say('stick',x/d,y/d)
+}
+function stop(){joy=null;stick.firstElementChild.style.transform='';say('stick',0,0)}
+window.addEventListener('pointerdown',audio,true)
+stick.onpointerdown=e=>{if(joy!=null)return;joy=e.pointerId;stick.setPointerCapture(joy);move(e)}
+stick.onpointermove=e=>{if(joy===e.pointerId)move(e)}
+stick.onlostpointercapture=stop
+touch.onpointerdown=e=>{if(drag)return;touch.setPointerCapture(e.pointerId);drag={id:e.pointerId,x:e.clientX,y:e.clientY,d:0}}
+touch.onpointermove=e=>{if(drag?.id!==e.pointerId)return;let x=e.clientX-drag.x,y=e.clientY-drag.y;drag.d+=Math.hypot(x,y);drag.x=e.clientX;drag.y=e.clientY;say('look',x/Math.min(innerWidth,innerHeight),y/innerHeight)}
+touch.onpointerup=e=>{if(drag?.id===e.pointerId&&drag.d<10)say('tap',e.clientX/innerWidth,e.clientY/innerHeight);drag=null}
+touch.onlostpointercapture=()=>drag=null
+for(const area of [stick,touch])area.addEventListener('touchmove',e=>e.preventDefault(),{passive:false})   // 甩一下之後馬上點，才不會被瀏覽器當成停止滑動
+$('use').onclick=()=>say('use')
+const keys=new Set()
+function keyStick(){const has=(a,b)=>Number(keys.has(a)||keys.has(b));say('keys',has('KeyD','ArrowRight')-has('KeyA','ArrowLeft'),has('KeyS','ArrowDown')-has('KeyW','ArrowUp'))}
+window.addEventListener('keydown',e=>{if(document.querySelector('dialog[open]'))return
+ if(inStory){if(e.code==='Escape')$('backStory').click();else if(e.code==='KeyE'&&!e.repeat)$('act').click();return}
+ if(!e.repeat&&e.code==='KeyE')say('use')
+ keys.add(e.code);keyStick()})
+window.addEventListener('keyup',e=>{keys.delete(e.code);keyStick()})
+window.addEventListener('blur',()=>{keys.clear();keyStick();stop()})
+if(parent!==window){$('reset').textContent='回村';$('reset').onclick=()=>parent.postMessage({leave:room},location.origin)}
+// 在村裡先準備好，推門時直接出現
+let ready=false,soon=null,asked=!new URLSearchParams(location.search).has('warm')
+room=(window.frameElement?.dataset.number||new URLSearchParams(location.search).get('room')||1)-1
+window.enterRoom=i=>{room=i;asked=true;if(ready){say('pause',false);select(i)}}
+window.prepareRoom=i=>{soon=i;say('prepare',i)}   // 真實版：走近哪一間就先下載哪一間
+window.sleepRoom=()=>{if(panel.open)closePanel();stop();keys.clear();keyStick();say('pause',true)}
+createRoom($('canvas'),postEvent).then(command=>{window.postCommand=command;ready=true;$('loading').hidden=true;if(asked)select(room);else if(soon!==null)say('prepare',soon)})
+ .catch(e=>{$('loading').textContent='小屋載入失敗，請檢查網路後重新整理';console.error(e)})
+</script></body></html>
+
+
+
+
+
